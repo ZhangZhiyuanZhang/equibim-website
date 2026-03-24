@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="Noise-Robust SE(3)-Equivariant Policy Learning from 3D Point Clouds">
+  <meta name="keywords" content="Noise Robustness, Equivariance, Imitation Learning, 3D Vision">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EquiForm: Noise-Robust SE(3)-Equivariant Policy Learning from 3D Point Clouds</title>
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+
+    gtag('config', 'G-PYVRSFMDRL');
+  </script>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/favicon.svg">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">EquiForm: Noise-Robust SE(3)-Equivariant Policy Learning from 3D Point Clouds</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://zhangzhiyuanzhang.github.io/personal_website/">Zhiyuan Zhang</a>,
+            </span>
+            <span class="author-block">
+              <a href="https://www.purduemars.com/">Yu She</a>
+            </span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">School of Industrial Engineering, Purdue University</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- PDF Link. -->
+              <span class="link-block">
+                <a href="https://arxiv.org/pdf/2601.17486"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>Arxiv</span>
+                </a>
+              </span>
+              <!-- Video Link. -->
+              <span class="link-block">
+                <a href="https://drive.google.com/file/d/1HyVqdvYWxostkExHzONM0jUvOTTgclIp/view?usp=sharing"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-youtube"></i>
+                  </span>
+                  <span>Video</span>
+                </a>
+              </span>
+              <!-- Code Link. -->
+              <span class="link-block">
+                <a href=""
+                    class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code (Comming Soon)</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>  
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Teaser. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Teaser</h2>
+        <div class="content has-text-centered">
+          <video id="Teaser" autoplay controls muted loop playsinline width="100%">
+            <source src="./static/videos/Teaser.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="content has-text-justified">
+          <p>
+            EquiForm enables robots to act consistently under both SE(3) transformations and noisy point cloud observations. This robustness leads to reliable manipulation behavior across diverse objects, layouts, and real-world sensing conditions.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Teaser. -->
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Motivation. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Motivation</h2>
+        <div class="content has-text-centered">
+          <img id="pipline" src="./static/images/abstract.svg" alt="First Page Image" width="100%">
+        </div>
+        <div class="content has-text-justified">
+          <p>
+            Equivariance alone is not sufficient in practice. As shown above, non-equivariant policies fail to align actions under transformations, while fragile equivariant methods become unstable when exposed to realistic point cloud noise and partial observations. EquiForm addresses this gap by explicitly modeling how noise disrupts equivariance, enabling robust and consistent behavior across diverse poses, layouts, and sensing conditions.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Motivation. -->
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-centered">
+          <img id="pipline" src="./static/images/pipeline.svg" alt="First Page Image" width="100%">
+        </div>
+        <div class="content has-text-justified">
+          <p>
+            We introduce EquiForm, a framework for noise-robust SE(3)-equivariant policy learning from point clouds. By combining geometric denoising and equivariant contrastive learning, EquiForm explicitly addresses how realistic perception noise disrupts equivariance and stabilizes canonical representations. This enables consistent action generation under SE(3) transformations and improves robustness and generalization in imitation learning. EquiForm is a modular and flexible framework that integrates seamlessly with existing policy architectures.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Geometric Denoising Module</h2>
+        <div class="content has-text-centered">
+          <img id="pipline" src="./static/images/noise_vis.svg" alt="First Page Image" width="100%">
+        </div>
+        <div class="content has-text-justified">
+          <p>
+            Qualitative visualization of geometric denoising under increasing Gaussian noise. Point cloud observations are corrupted with isotropic Gaussian noise of increasing standard deviation (left to right). We compare the noisy input, farthest point sampling (FPS), and the proposed geometric denoising. Geometric denoising preserves surface structure and spatial consistency under severe noise, whereas FPS alone fails to recover coherent geometry.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Equivariant Contrastive Alignment</h2>
+        <div class="content has-text-centered">
+          <img id="pipline" src="./static/images/vis_feat.svg" alt="First Page Image" width="100%">
+        </div>
+        <div class="content has-text-justified">
+          <p><b>Noise levels.</b> We evaluate robustness under progressively increasing observation noise:</p>
+          <ul>
+            <li>
+              <b>Level 1:</b> Random in-plane rotation only.
+            </li>
+            <li>
+              <b>Level 2:</b> Random rotation combined with pointwise Gaussian jitter
+              (<i>&mu; = 0, &sigma; = 0.1</i>) and random cropping, dropout, and insertion,
+              where each operation affects 10% of the points.
+            </li>
+            <li>
+              <b>Level 3:</b> Same as Level 2, with increased noise magnitude
+              (<i>&sigma; = 0.2</i>) and 20% point perturbations.
+            </li>
+          </ul>
+        </div>
+        <div class="content has-text-justified">
+          <p>
+            Robustness of equivariant representations under increasing observation noise. Equivariant feature embeddings are visualized across training epochs and noise levels, comparing models trained with and without contrastive learning.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Representative Policy Behaviors under SE(3) Layout Variations</h2>
+        <div class="content has-text-centered">
+          <img id="pipline" src="./static/images/se3_layout_vis.svg" alt="First Page Image" width="100%">
+        </div>
+        <div class="content has-text-justified">
+          <p>
+            Under SE(3) layout variations, many policies either fail to align their actions or become unstable due to sensing noise.
+            As shown above, EquiForm consistently follows the intended manipulation strategy, producing reliable real-world behavior across diverse scene configurations.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Limitations and Failure Cases</h2>
+        <div class="content has-text-centered">
+          <img id="pipline" src="./static/images/failure_case.svg" alt="First Page Image" width="100%">
+        </div>
+        <div class="content has-text-justified">
+          <p>
+            Finally, we analyze representative failure cases to understand the remaining limitations of EquiForm. Failures mainly occur when small objects are under-represented after point cloud downsampling, or when thin deformable objects introduce geometric ambiguity under geometry-only perception. These cases highlight inherent challenges of point cloud-based manipulation and suggest future directions such as adaptive sampling and complementary sensing modalities.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <a class="icon-link" href="https://github.com/ZhangZhiyuanZhang" class="external-link" disabled>
+        <i class="fab fa-github"></i>
+      </a>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This website is licensed under a <a rel="license"
+                                                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+          <p>
+            The template of this website is adapted from <a
+              href="https://github.com/nerfies/nerfies.github.io">nerfies</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
